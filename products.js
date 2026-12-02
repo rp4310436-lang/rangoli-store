@@ -1,5 +1,5 @@
 // 1. तुमचा WhatsApp नंबर (91 सहित)
-const SELLER_WHATSAPP = "919322466302",
+const SELLER_WHATSAPP = "919322466302";
   const prefix3 = pincode.substring(0, 3);
 
   if (pincode === "443103") {
