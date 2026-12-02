@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rangoli & Art Studio | DIY Painting Kits & Ready Rangoli</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Hide scrollbar for horizontal category pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans pb-20">
+
+  <!-- Sticky Meesho-Style Top Header -->
+  <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <div>
+        <h1 class="text-lg sm:text-xl font-extrabold text-[#9F2089] tracking-tight leading-none">
+          colourcast_26
+        </h1>
+        <p class="text-[11px] text-gray-500">DIY Painting Kits & Ready Rangoli</p>
+      </div>
+
+      <!-- Cart Button -->
+      <button onclick="toggleCart(true)" class="relative flex items-center gap-1.5 bg-pink-50 text-[#9F2089] px-3 py-1.5 rounded-full font-semibold text-sm border border-pink-200">
+        <span>🛒 Cart</span>
+        <span id="cart-count" class="bg-[#9F2089] text-white text-xs font-bold px-1.5 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="max-w-6xl mx-auto px-3 pb-2.5">
+      <input
+        type="text"
+        id="search-input"
+        oninput="renderProducts()"
+        placeholder="🔍 Search DIY Canvas Kit, Acrylic Rangoli, Festive Combo..."
+        class="w-full bg-gray-100 border border-gray-300 rounded-lg px-3.5 py-2 text-sm focus:outline-none focus:border-[#9F2089] focus:bg-white"
+      />
+    </div>
+
+    <!-- Category Pills -->
+    <div id="category-bar" class="max-w-6xl mx-auto px-3 pb-2.5 flex gap-2 overflow-x-auto no-scrollbar">
+      <button onclick="setCategory('All')" class="cat-btn active-cat px-3.5 py-1 rounded-full text-xs font-semibold border border-[#9F2089] bg-[#9F2089] text-white whitespace-nowrap">All Items</button>
+      <button onclick="setCategory('DIY Painting Kits')" class="cat-btn px-3.5 py-1 rounded-full text-xs font-semibold border border-gray-300 bg-white text-gray-700 whitespace-nowrap">DIY Painting Kits</button>
+      <button onclick="setCategory('Ready Rangoli')" class="cat-btn px-3.5 py-1 rounded-full text-xs font-semibold border border-gray-300 bg-white text-gray-700 whitespace-nowrap">Ready Rangoli</button>
+      <button onclick="setCategory('Gift Combos')" class="cat-btn px-3.5 py-1 rounded-full text-xs font-semibold border border-gray-300 bg-white text-gray-700 whitespace-nowrap">Gift Combos</button>
+    </div>
+  </header>
+
+  <!-- Quick Location Pincode Bar (Optional preview at top) -->
+  <div class="max-w-6xl mx-auto px-3 pt-3">
+    <div class="bg-white rounded-lg p-2.5 shadow-sm border border-gray-200 flex items-center justify-between gap-2 text-xs">
+      <span class="text-gray-600 font-medium">📍 Check delivery rate for your location:</span>
+      <div class="flex items-center gap-1.5">
+        <input type="text" id="top-pincode" maxlength="6" placeholder="Enter Pincode" class="w-28 border border-gray-300 rounded px-2 py-1 text-xs focus:outline-none focus:border-[#9F2089]" />
+        <button onclick="applyTopPincode()" class="bg-[#9F2089] text-white px-2.5 py-1 rounded font-semibold">Check</button>
+      </div>
+    </div>
+    <p id="top-pincode-msg" class="text-xs text-[#9F2089] font-medium mt-1 px-1 hidden"></p>
+  </div>
+
+  <!-- Product Grid (2 columns on mobile, 4 on desktop like Meesho) -->
+  <main class="max-w-6xl mx-auto px-2.5 pt-3">
+    <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+  </main>
+
+  <!-- Product Detail Modal ("What's Inside" & Add to Cart) -->
+  <div id="product-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-end sm:items-center justify-center">
+    <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl max-h-[90vh] overflow-y-auto p-4 relative">
+      <button onclick="closeModal()" class="absolute top-3 right-3 bg-gray-100 hover:bg-gray-200 text-gray-700 w-8 h-8 rounded-full font-bold">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Cart & Location-Based Checkout Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 bg-black/60 z-50 hidden justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between overflow-y-auto">
+      
+      <!-- Drawer Header -->
+      <div class="p-4 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white z-10">
+        <h2 class="font-bold text-base text-gray-800">Your Cart & Delivery</h2>
+        <button onclick="toggleCart(false)" class="text-gray-500 hover:text-black font-bold text-lg">✕</button>
+      </div>
+
+      <!-- Cart Items + Pincode & Address Form -->
+      <div class="p-4 space-y-4 flex-1">
+        <div id="cart-items-list" class="space-y-3"></div>
+
+        <!-- Location Pincode Box -->
+        <div id="checkout-section" class="border-t border-gray-200 pt-4 space-y-3 hidden">
+          <div class="bg-pink-50/60 border border-pink-200 rounded-lg p-3">
+            <label class="block text-xs font-bold text-gray-700 mb-1">1. Enter Delivery Pincode (For Exact Shipping Charge)*</label>
+            <div class="flex gap-2">
+              <input type="text" id="checkout-pincode" maxlength="6" oninput="updateCartTotals()" placeholder="e.g. 411038 or 400001" class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#9F2089]" />
+            </div>
+            <p id="zone-info" class="text-xs mt-1.5 font-medium text-gray-600">Enter 6-digit pincode to calculate delivery charge.</p>
+          </div>
+
+          <!-- Payment Mode -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">2. Payment Mode</label>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label class="border rounded-lg p-2.5 flex items-center gap-2 cursor-pointer bg-white">
+                <input type="radio" name="paymode" value="UPI / Online" checked onchange="updateCartTotals()" />
+                <span>UPI / Online (No COD fee)</span>
+              </label>
+              <label class="border rounded-lg p-2.5 flex items-center gap-2 cursor-pointer bg-white">
+                <input type="radio" name="paymode" value="Cash on Delivery" onchange="updateCartTotals()" />
+                <span>Cash on Delivery (+₹35)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Customer Details -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-gray-700">3. Delivery Details</label>
+            <input type="text" id="cust-name" placeholder="Full Name*" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" />
+            <input type="tel" id="cust-phone" placeholder="Mobile / WhatsApp Number*" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" />
+            <textarea id="cust-address" rows="2" placeholder="House No, Street, Area, City*" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"></textarea>
+          </div>
+
+          <!-- Bill Summary -->
+          <div class="bg-gray-50 rounded-lg p-3 border border-gray-200 space-y-1.5 text-sm">
+            <div class="flex justify-between text-gray-600">
+              <span>Item Total</span>
+              <span id="bill-subtotal">₹0</span>
+            </div>
+            <div class="flex justify-between text-gray-600">
+              <span>Delivery Charge (By Location)</span>
+              <span id="bill-shipping" class="font-medium text-gray-800">Enter Pincode</span>
+            </div>
+            <div id="cod-row" class="hidden justify-between text-gray-600">
+              <span>COD Handling Fee</span>
+              <span>₹35</span>
+            </div>
+            <div class="border-t border-gray-200 pt-2 flex justify-between font-bold text-base text-gray-900">
+              <span>Total Payable</span>
+              <span id="bill-total">₹0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Checkout CTA -->
+      <div id="cart-footer" class="p-3 border-t border-gray-200 bg-white sticky bottom-0 hidden">
+        <button onclick="placeWhatsAppOrder()" class="w-full bg-[#9F2089] hover:bg-[#831871] text-white font-bold py-3 rounded-lg text-sm shadow">
+          Place Order on WhatsApp →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
