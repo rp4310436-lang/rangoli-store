@@ -1,8 +1,13 @@
 // 1. तुमचा WhatsApp नंबर (91 सहित)
 const SELLER_WHATSAPP = "919322466302";
-  const prefix3 = pincode.substring(0, 3);
 
-  if (pincode === "443103") {
+// 2. पिनकोडनुसार डिलिव्हरी चार्ज
+function getDeliveryCharge(pincode) {
+  const cleanPin = String(pincode || "").trim();
+  const prefix2 = Number(cleanPin.substring(0, 2));
+  const prefix3 = cleanPin.substring(0, 3);
+
+  if (cleanPin === "443103") {
     return { charge: 35, label: "Motala Local Delivery (₹35)" };
   }
   if (prefix3 === "443" || prefix3 === "444") {
@@ -24,7 +29,7 @@ const SELLER_WHATSAPP = "919322466302";
   return { charge: 105, label: "Rest of India Delivery (₹105)" };
 }
 
-// 3. colourcast_26 साठी प्रॉडक्ट्स (id 1 ते id 5)
+// 3. colourcast_26 साठी प्रॉडक्ट्स (id 1 ते id 9)
 const PRODUCTS = [
   {
     id: 1,
@@ -120,7 +125,7 @@ const PRODUCTS = [
       "1 Brush"
     ],
     customerReviews: []
-  }, 
+  },
   {
     id: 6,
     title: "Personalized Alphabet DIY Painting Kit (Custom A-Z Available)",
@@ -134,7 +139,7 @@ const PRODUCTS = [
     ],
     whatsInside: [
       "1 Paintable Alphabet Cutout (Personalized A-Z alphabets available on request)",
-      "3  Paint Pots (White, Yellow, Red)",
+      "3 Paint Pots (White, Yellow, Red)",
       "1 Painting Brush"
     ],
     customerReviews: []
@@ -163,8 +168,8 @@ const PRODUCTS = [
     id: 8,
     title: "RAM DIY Painting Letters Set with Paints & Brush",
     category: "DIY Painting Kits",
-    price:150,
-    mrp:200,
+    price: 150,
+    mrp: 200,
     rating: "4.8",
     reviews: 1,
     images: [
@@ -183,7 +188,7 @@ const PRODUCTS = [
     id: 9,
     title: "Cute Animals 3-Figurine DIY Painting Kit (Turtle, Panda & Monkey)",
     category: "DIY Painting Kits",
-    price:80,
+    price: 80,
     mrp: 150,
     rating: "4.8",
     reviews: 1,
@@ -197,5 +202,4 @@ const PRODUCTS = [
     ],
     customerReviews: []
   }
-  
 ];
