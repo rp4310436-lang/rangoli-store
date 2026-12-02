@@ -152,6 +152,32 @@
       </div>
     </div>
   </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD2h9cp0zVqZz9NmVxoc8Vw8lS2P5Sb6Uc",
+      authDomain: "rangoli-store.firebaseapp.com",
+      projectId: "rangoli-store",
+      storageBucket: "rangoli-store.firebasestorage.app",
+      messagingSenderId: "629913864796",
+      appId: "1:629913864796:web:b59c04cd36ca09d398b499",
+      measurementId: "G-V080C9094N"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.saveOrderToDashboard = async function (orderData) {
+      await addDoc(collection(db, "orders"), {
+        ...orderData,
+        status: "Pending",
+        createdAt: serverTimestamp(),
+        createdAtIso: new Date().toISOString()
+      });
+    };
+  </script>
 
   <script src="products.js"></script>
   <script src="app.js"></script>

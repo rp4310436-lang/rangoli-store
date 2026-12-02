@@ -3,288 +3,222 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>colourcast_26 | Admin Dashboard</title>
+  <title>Admin Dashboard - colourcast_26</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 text-gray-800 font-sans pb-16">
-
-  <!-- Top Header -->
-  <header class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+<body class="bg-gray-100 min-h-screen text-gray-800">
+  <header class="bg-[#9F2089] text-white shadow">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
       <div>
-        <h1 class="text-lg font-extrabold text-[#9F2089]">colourcast_26 — Admin Dashboard</h1>
-        <p class="text-xs text-gray-500">Manage Products, Multiple Photos & Customer Reviews (Zero Syntax Errors)</p>
+        <h1 class="text-lg sm:text-xl font-extrabold">colourcast_26 — Orders Dashboard</h1>
+        <p class="text-xs text-pink-100">Firestore Live Order Summary & Management</p>
       </div>
-      <a href="index.html" target="_blank" class="text-xs bg-pink-50 text-[#9F2089] border border-pink-200 px-3 py-1.5 rounded-lg font-bold">
-        View Store →
+      <a href="index.html" class="bg-white text-[#9F2089] text-xs font-bold px-3.5 py-2 rounded-lg hover:bg-pink-50 transition">
+        ← Back to Store
       </a>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 pt-5 space-y-6">
-
-    <!-- 1. Add / Edit Product Section -->
-    <section class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 id="form-title" class="font-bold text-sm text-gray-900">➕ Add New Product</h2>
-        <button onclick="resetForm()" class="text-xs text-gray-500 hover:text-black underline">Clear Form</button>
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Summary Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+        <p class="text-xs font-semibold text-gray-500">Total Orders</p>
+        <p id="sum-total-orders" class="text-2xl font-extrabold text-gray-900 mt-1">0</p>
       </div>
-
-      <input type="hidden" id="edit-index" value="-1" />
-
-      <div class="grid sm:grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-1">Product Title*</label>
-          <input type="text" id="p-title" placeholder="e.g. Vatsavitri Special Ready Rangoli" class="w-full border rounded-lg px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-1">Category*</label>
-          <select id="p-category" class="w-full border rounded-lg px-3 py-2 text-sm bg-white">
-            <option value="Ready Rangoli">Ready Rangoli</option>
-            <option value="DIY Painting Kits">DIY Painting Kits</option>
-            <option value="Gift Combos">Gift Combos</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-1">Selling Price (₹)*</label>
-          <input type="number" id="p-price" placeholder="e.g. 200" class="w-full border rounded-lg px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-1">MRP (₹)*</label>
-          <input type="number" id="p-mrp" placeholder="e.g. 300" class="w-full border rounded-lg px-3 py-2 text-sm" />
-        </div>
+      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+        <p class="text-xs font-semibold text-gray-500">Total Value (Items + COD)</p>
+        <p id="sum-total-amount" class="text-2xl font-extrabold text-[#9F2089] mt-1">₹0</p>
       </div>
-
-      <div>
-        <label class="block text-xs font-semibold text-gray-600 mb-1">Product Photos (एक किंवा अनेक फोटोची नावे कॉमा देऊन लिहा)*</label>
-        <input type="text" id="p-images" placeholder="images/photo4-a.jpg, images/photo4-b.jpg, images/photo4-c.jpg" class="w-full border rounded-lg px-3 py-2 text-sm" />
+      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+        <p class="text-xs font-semibold text-gray-500">Pending Orders</p>
+        <p id="sum-pending-orders" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
       </div>
-
-      <div>
-        <label class="block text-xs font-semibold text-gray-600 mb-1">What's Inside the Box (प्रत्येक आयटम नवीन ओळीवर लिहा)*</label>
-        <textarea id="p-inside" rows="3" placeholder="1 Woman in Traditional Look&#10;1 Vat Tree&#10;Marathi Text (San Saubhagyacha)" class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
+      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+        <p class="text-xs font-semibold text-gray-500">Delivered Orders</p>
+        <p id="sum-delivered-orders" class="text-2xl font-extrabold text-green-700 mt-1">0</p>
       </div>
-
-      <button onclick="saveProduct()" class="bg-[#9F2089] hover:bg-[#831871] text-white font-bold px-5 py-2.5 rounded-lg text-sm">
-        Save Product to List
-      </button>
     </section>
 
-    <!-- 2. Add Customer Review to Any Product -->
-    <section class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm space-y-3">
-      <h2 class="font-bold text-sm text-gray-900">💬 Add Customer Review to a Product</h2>
-      <div class="grid sm:grid-cols-3 gap-2.5">
-        <select id="rev-product-select" class="border rounded-lg px-3 py-2 text-sm bg-white"></select>
-        <input type="text" id="rev-name" placeholder="Customer Name*" class="border rounded-lg px-3 py-2 text-sm" />
-        <input type="text" id="rev-city" placeholder="City (e.g. Pune)*" class="border rounded-lg px-3 py-2 text-sm" />
-      </div>
-      <div class="grid sm:grid-cols-3 gap-2.5">
-        <select id="rev-stars" class="border rounded-lg px-3 py-2 text-sm bg-white">
-          <option value="5 ★">5 ★ (खूप छान)</option>
-          <option value="4.5 ★">4.5 ★</option>
-          <option value="4 ★">4 ★ (छान)</option>
-          <option value="3 ★">3 ★ (ठीक)</option>
-        </select>
-        <input type="text" id="rev-comment" placeholder="Customer Review Comment*" class="sm:col-span-2 border rounded-lg px-3 py-2 text-sm" />
-      </div>
-      <button onclick="addReviewToProduct()" class="bg-green-700 hover:bg-green-800 text-white font-bold px-4 py-2 rounded-lg text-sm">
-        + Add Review
-      </button>
+    <!-- Filters -->
+    <section class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <input
+        type="text"
+        id="order-search"
+        placeholder="Search by name, phone, or pincode..."
+        class="border border-gray-300 rounded-lg px-3 py-2 text-sm w-full sm:w-72"
+      />
+      <select id="status-filter" class="border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+        <option value="All">All Orders</option>
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
     </section>
 
-    <!-- 3. Current Products & Reviews Manager -->
-    <section class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm space-y-3">
-      <h2 class="font-bold text-sm text-gray-900">📦 Your Current Products (<span id="total-count">0</span>)</h2>
-      <div id="product-list" class="space-y-2.5"></div>
-    </section>
-
-    <!-- 4. One-Click Generate & Copy products.js -->
-    <section class="bg-gray-900 text-gray-100 rounded-xl p-4 shadow space-y-3">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <div>
-          <h2 class="font-bold text-sm text-pink-400">⚡ Updated `products.js` Code</h2>
-          <p class="text-xs text-gray-400">वर बदल केल्यावर खालचा कोड Copy करा आणि तुमच्या `products.js` मध्ये Paste करून Save करा.</p>
-        </div>
-        <button onclick="copyGeneratedCode()" class="bg-[#9F2089] hover:bg-[#831871] text-white font-bold px-4 py-2 rounded-lg text-xs">
-          📋 Copy `products.js` Code
-        </button>
+    <!-- Orders List -->
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+        <h2 class="text-sm font-bold text-gray-800">Recent Orders</h2>
+        <span id="live-status" class="text-xs font-semibold text-green-700">● Live Sync</span>
       </div>
-      <textarea id="output-code" rows="12" readonly class="w-full bg-gray-950 text-green-400 font-mono text-xs p-3 rounded-lg border border-gray-700 focus:outline-none"></textarea>
+      <div id="orders-container" class="divide-y divide-gray-200">
+        <p class="p-6 text-center text-sm text-gray-500">Loading orders...</p>
+      </div>
     </section>
-
   </main>
 
-  <!-- जुन्या products.js मधून सुरुवातीचा डेटा घेणे -->
-  <script src="products.js"></script>
-  <script>
-    let items = (typeof PRODUCTS !== "undefined" ? JSON.parse(JSON.stringify(PRODUCTS)) : []).map(p => ({
-      ...p,
-      images: Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []),
-      whatsInside: Array.isArray(p.whatsInside) ? p.whatsInside : [],
-      customerReviews: Array.isArray(p.customerReviews) ? p.customerReviews : []
-    }));
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      onSnapshot,
+      doc,
+      updateDoc,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    function renderAll() {
-      document.getElementById("total-count").textContent = items.length;
-      const list = document.getElementById("product-list");
-      const select = document.getElementById("rev-product-select");
+    const firebaseConfig = {
+      apiKey: "AIzaSyD2h9cp0zVqZz9NmVxoc8Vw8lS2P5Sb6Uc",
+      authDomain: "rangoli-store.firebaseapp.com",
+      projectId: "rangoli-store",
+      storageBucket: "rangoli-store.firebasestorage.app",
+      messagingSenderId: "629913864796",
+      appId: "1:629913864796:web:b59c04cd36ca09d398b499",
+      measurementId: "G-V080C9094N"
+    };
 
-      select.innerHTML = items.map((p, idx) => `<option value="${idx}">${p.title}</option>`).join("");
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-      list.innerHTML = items.map((p, idx) => `
-        <div class="border border-gray-200 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-3">
-            <img src="${p.images[0] || ""}" class="w-12 h-12 rounded object-contain bg-gray-50 border" />
-            <div>
-              <p class="font-bold text-gray-900 text-sm">${p.title}</p>
-              <p class="text-gray-600">₹${p.price} <span class="line-through text-gray-400">₹${p.mrp}</span> • ${p.category} • ${p.images.length} photo(s) • ${p.customerReviews.length} review(s)</p>
+    let allOrders = [];
+
+    function formatDate(order) {
+      if (order.createdAt && typeof order.createdAt.toDate === "function") {
+        return order.createdAt.toDate().toLocaleString("en-IN");
+      }
+      if (order.createdAtIso) {
+        return new Date(order.createdAtIso).toLocaleString("en-IN");
+      }
+      return "Just now";
+    }
+
+    function renderSummary(orders) {
+      const totalOrders = orders.length;
+      const totalAmount = orders.reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
+      const pendingCount = orders.filter(o => (o.status || "Pending") === "Pending").length;
+      const deliveredCount = orders.filter(o => o.status === "Delivered").length;
+
+      document.getElementById("sum-total-orders").textContent = totalOrders;
+      document.getElementById("sum-total-amount").textContent = `₹${totalAmount}`;
+      document.getElementById("sum-pending-orders").textContent = pendingCount;
+      document.getElementById("sum-delivered-orders").textContent = deliveredCount;
+    }
+
+    function renderOrders() {
+      const searchVal = (document.getElementById("order-search").value || "").toLowerCase().trim();
+      const statusVal = document.getElementById("status-filter").value;
+      const container = document.getElementById("orders-container");
+
+      const filtered = allOrders.filter(o => {
+        const currentStatus = o.status || "Pending";
+        const matchStatus = statusVal === "All" || currentStatus === statusVal;
+        const haystack = [
+          o.customerName || "",
+          o.phone || "",
+          o.pincode || "",
+          o.address || ""
+        ].join(" ").toLowerCase();
+        const matchSearch = !searchVal || haystack.includes(searchVal);
+        return matchStatus && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="p-6 text-center text-sm text-gray-500">No orders found.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(order => {
+        const itemsHtml = Array.isArray(order.items)
+          ? order.items.map(i => `<li>${i.name} × ${i.qty} — ₹${(Number(i.price) || 0) * (Number(i.qty) || 1)}</li>`).join("")
+          : "";
+
+        const status = order.status || "Pending";
+        const badgeColor =
+          status === "Delivered"
+            ? "bg-green-100 text-green-800"
+            : status === "Cancelled"
+            ? "bg-red-100 text-red-800"
+            : status === "Confirmed"
+            ? "bg-blue-100 text-blue-800"
+            : "bg-amber-100 text-amber-800";
+
+        return `
+          <div class="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-gray-900 text-sm">${order.customerName || "Customer"}</span>
+                <span class="text-xs text-gray-600">📞 ${order.phone || ""}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${badgeColor}">${status}</span>
+              </div>
+              <p class="text-xs text-gray-600">📍 ${order.address || ""} - <strong>${order.pincode || ""}</strong></p>
+              <p class="text-[11px] text-gray-400">🕒 ${formatDate(order)} • Payment: ${order.paymentMode || "N/A"}</p>
+              <ul class="text-xs text-gray-700 list-disc pl-4 pt-1">${itemsHtml}</ul>
+            </div>
+
+            <div class="flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0">
+              <div class="text-left md:text-right">
+                <p class="text-base font-extrabold text-gray-900">₹${order.totalAmount || 0} + Delivery</p>
+                <p class="text-[11px] text-gray-500">${order.deliveryNote || "Confirmed on WhatsApp"}</p>
+              </div>
+              <select
+                data-order-id="${order.id}"
+                class="status-select border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-white"
+              >
+                <option value="Pending" ${status === "Pending" ? "selected" : ""}>Pending</option>
+                <option value="Confirmed" ${status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+                <option value="Delivered" ${status === "Delivered" ? "selected" : ""}>Delivered</option>
+                <option value="Cancelled" ${status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+              </select>
             </div>
           </div>
-          <div class="flex gap-2">
-            <button onclick="editItem(${idx})" class="px-3 py-1.5 bg-blue-50 text-blue-700 font-bold rounded">Edit</button>
-            <button onclick="deleteItem(${idx})" class="px-3 py-1.5 bg-red-50 text-red-700 font-bold rounded">Delete</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
-      generateCode();
-    }
-
-    function resetForm() {
-      document.getElementById("edit-index").value = "-1";
-      document.getElementById("form-title").textContent = "➕ Add New Product";
-      document.getElementById("p-title").value = "";
-      document.getElementById("p-price").value = "";
-      document.getElementById("p-mrp").value = "";
-      document.getElementById("p-images").value = "";
-      document.getElementById("p-inside").value = "";
-    }
-
-    function saveProduct() {
-      const idx = parseInt(document.getElementById("edit-index").value, 10);
-      const title = document.getElementById("p-title").value.trim();
-      const category = document.getElementById("p-category").value;
-      const price = Number(document.getElementById("p-price").value);
-      const mrp = Number(document.getElementById("p-mrp").value);
-      const images = document.getElementById("p-images").value.split(",").map(s => s.trim()).filter(Boolean);
-      const whatsInside = document.getElementById("p-inside").value.split("\n").map(s => s.trim()).filter(Boolean);
-
-      if (!title || !price || !mrp || images.length === 0) {
-        alert("कृपया Title, Price, MRP आणि किमान १ फोटोचे नाव भरा.");
-        return;
-      }
-
-      if (idx >= 0) {
-        items[idx] = { ...items[idx], title, category, price, mrp, images, whatsInside };
-      } else {
-        const nextId = items.length > 0 ? Math.max(...items.map(i => i.id)) + 1 : 1;
-        items.push({
-          id: nextId,
-          title,
-          category,
-          price,
-          mrp,
-          rating: "4.8",
-          reviews: 1,
-          images,
-          whatsInside,
-          customerReviews: []
+      container.querySelectorAll(".status-select").forEach(sel => {
+        sel.addEventListener("change", async (e) => {
+          const orderId = e.target.getAttribute("data-order-id");
+          const newStatus = e.target.value;
+          try {
+            await updateDoc(doc(db, "orders", orderId), { status: newStatus });
+          } catch (err) {
+            console.error("Status update error:", err);
+            alert("Failed to update order status.");
+          }
         });
+      });
+    }
+
+    const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+    onSnapshot(
+      q,
+      (snapshot) => {
+        allOrders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderSummary(allOrders);
+        renderOrders();
+      },
+      (err) => {
+        console.error("Firestore listen error:", err);
+        document.getElementById("orders-container").innerHTML =
+          `<p class="p-6 text-center text-sm text-red-600">Unable to load orders. Check Firestore Rules (test mode).</p>`;
       }
+    );
 
-      resetForm();
-      renderAll();
-    }
-
-    function editItem(idx) {
-      const p = items[idx];
-      document.getElementById("edit-index").value = idx;
-      document.getElementById("form-title").textContent = "✏️ Edit Product: " + p.title;
-      document.getElementById("p-title").value = p.title;
-      document.getElementById("p-category").value = p.category;
-      document.getElementById("p-price").value = p.price;
-      document.getElementById("p-mrp").value = p.mrp;
-      document.getElementById("p-images").value = p.images.join(", ");
-      document.getElementById("p-inside").value = p.whatsInside.join("\n");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function deleteItem(idx) {
-      if (confirm("हा प्रॉडक्ट लिस्ट मधून काढायचा का?")) {
-        items.splice(idx, 1);
-        renderAll();
-      }
-    }
-
-    function addReviewToProduct() {
-      const idx = parseInt(document.getElementById("rev-product-select").value, 10);
-      const name = document.getElementById("rev-name").value.trim();
-      const city = document.getElementById("rev-city").value.trim();
-      const stars = document.getElementById("rev-stars").value;
-      const comment = document.getElementById("rev-comment").value.trim();
-
-      if (isNaN(idx) || !name || !city || !comment) {
-        alert("कृपया प्रॉडक्ट निवडा आणि नाव, शहर व रिव्ह्यू लिहा.");
-        return;
-      }
-
-      items[idx].customerReviews.push({ name, city, stars, comment });
-      items[idx].reviews = (items[idx].reviews || 0) + 1;
-
-      document.getElementById("rev-name").value = "";
-      document.getElementById("rev-city").value = "";
-      document.getElementById("rev-comment").value = "";
-      renderAll();
-    }
-
-    function generateCode() {
-      const whatsapp = typeof SELLER_WHATSAPP !== "undefined" ? SELLER_WHATSAPP : "919332466302";
-      const code = `// 1. तुमचा WhatsApp नंबर (91 सहित)
-const SELLER_WHATSAPP = "${whatsapp}";
-
-// 2. लोकेशननुसार डिलिव्हरी चार्जेस (पिनकोड 443103 - मोताळा / बुलढाणा वरून पाठवल्यास)
-function calculateShippingByPincode(pincode) {
-  if (!/^\\d{6}$/.test(pincode)) return null;
-
-  const prefix2 = parseInt(pincode.substring(0, 2), 10);
-  const prefix3 = pincode.substring(0, 3);
-
-  if (pincode === "443103") {
-    return { charge: 35, label: "Motala Local Delivery (₹35)" };
-  }
-  if (prefix3 === "443" || prefix3 === "444") {
-    return { charge: 50, label: "Buldhana / Nearby Area Delivery (₹50)" };
-  }
-  if (prefix2 >= 40 && prefix2 <= 44) {
-    return { charge: 65, label: "Maharashtra State Delivery (₹65)" };
-  }
-  if (
-    (prefix2 >= 45 && prefix2 <= 49) ||
-    prefix2 === 50 ||
-    (prefix2 >= 36 && prefix2 <= 39)
-  ) {
-    return { charge: 85, label: "Neighbouring State Delivery (₹85)" };
-  }
-  if (prefix2 === 18 || prefix2 === 19 || prefix2 === 78 || prefix2 === 79) {
-    return { charge: 130, label: "North-East / J&K Delivery (₹130)" };
-  }
-  return { charge: 105, label: "Rest of India Delivery (₹105)" };
-}
-
-// 3. colourcast_26 साठी प्रॉडक्ट्स (Admin Dashboard मधून जनरेट केलेले)
-const PRODUCTS = ${JSON.stringify(items, null, 2)};
-`;
-      document.getElementById("output-code").value = code;
-    }
-
-    function copyGeneratedCode() {
-      const box = document.getElementById("output-code");
-      box.select();
-      navigator.clipboard.writeText(box.value);
-      alert("Code Copied! आता हा कोड तुमच्या products.js फाईलमध्ये Paste करून Save करा.");
-    }
-
-    renderAll();
+    document.getElementById("order-search").addEventListener("input", renderOrders);
+    document.getElementById("status-filter").addEventListener("change", renderOrders);
   </script>
 </body>
 </html>
