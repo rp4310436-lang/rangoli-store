@@ -10,6 +10,22 @@ function getSafeProducts() {
   return [];
 }
 
+// ६-अंकी पिनकोडवरून डिलिव्हरी झोन/चार्ज काढणारे सुरक्षित हेल्पर फंक्शन
+function resolveShippingByPincode(rawPin) {
+  const cleanPin = String(rawPin || "").replace(/\D/g, "").slice(0, 6);
+  if (!/^\d{6}$/.test(cleanPin)) {
+    return null;
+  }
+
+  if (typeof getDeliveryCharge === "function") {
+    return getDeliveryCharge(cleanPin);
+  }
+  if (typeof calculateShippingByPincode === "function") {
+    return calculateShippingByPincode(cleanPin);
+  }
+  return null;
+}
+
 function getSavedReviewsMap() {
   try {
     return JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || "{}");
@@ -91,7 +107,7 @@ function renderProducts() {
           </div>
           <div class="p-2.5">
             <h3 class="text-xs sm:text-sm text-gray-700 font-medium line-clamp-2 leading-snug">${product.title || ""}</h3>
-            
+
             <div class="mt-1.5 flex items-baseline gap-1.5 flex-wrap">
               <span class="text-base sm:text-lg font-extrabold text-gray-900">₹${price}</span>
               <span class="text-xs text-gray-400 line-through">₹${mrp}</span>
@@ -131,9 +147,12 @@ function setCategory(cat) {
 }
 
 function applyTopPincode() {
-  const pin = document.getElementById("top-pincode").value.trim();
+  const topPinEl = document.getElementById("top-pincode");
+  const pin = topPinEl ? topPinEl.value.replace(/\D/g, "").slice(0, 6) : "";
+  if (topPinEl) topPinEl.value = pin;
+
   const msg = document.getElementById("top-pincode-msg");
-  const zone = typeof calculateShippingByPincode === "function" ? calculateShippingByPincode(pin) : null;
+  const zone = resolveShippingByPincode(pin);
 
   msg.classList.remove("hidden");
   if (!zone) {
@@ -142,7 +161,8 @@ function applyTopPincode() {
   } else {
     msg.textContent = `✓ Pincode ${pin}: ${zone.label}`;
     msg.className = "text-xs text-green-700 font-semibold mt-1 px-1";
-    document.getElementById("checkout-pincode").value = pin;
+    const checkoutPinEl = document.getElementById("checkout-pincode");
+    if (checkoutPinEl) checkoutPinEl.value = pin;
     updateCartTotals();
   }
 }
@@ -366,9 +386,13 @@ function renderCart() {
 
 function updateCartTotals() {
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const pin = document.getElementById("checkout-pincode").value.trim();
-  const zone = typeof calculateShippingByPincode === "function" ? calculateShippingByPincode(pin) : null;
-  const payMode = document.querySelector('input[name="paymode"]:checked').value;
+  const pinEl = document.getElementById("checkout-pincode");
+  const pin = pinEl ? pinEl.value.replace(/\D/g, "").slice(0, 6) : "";
+  if (pinEl && pinEl.value !== pin) pinEl.value = pin;
+
+  const zone = resolveShippingByPincode(pin);
+  const checkedPay = document.querySelector('input[name="paymode"]:checked');
+  const payMode = checkedPay ? checkedPay.value : "Online / UPI";
   const codFee = payMode === "Cash on Delivery" ? 35 : 0;
 
   document.getElementById("bill-subtotal").textContent = `₹${subtotal}`;
@@ -398,13 +422,28 @@ function updateCartTotals() {
   }
 }
 
-function placeWhatsAppOrder() {
-  const pin = document.getElementById("checkout-pincode").value.trim();
-  const zone = typeof calculateShippingByPincode === "function" ? calculateShippingByPincode(pin) : null;
+// पिनकोड टाकल्यावर किंवा बदलल्यावर लगेच टोटल अपडेट करण्यासाठी listener
+document.addEventListener("input", (e) => {
+  if (e.target && e.target.id === "checkout-pincode") {
+    updateCartTotals();
+  }
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target && (e.target.id === "checkout-pincode" || e.target.name === "paymode")) {
+    updateCartTotals();
+  }
+});
+
+async function placeWhatsAppOrder() {
+  const pinEl = document.getElementById("checkout-pincode");
+  const pin = pinEl ? pinEl.value.replace(/\D/g, "").slice(0, 6) : "";
+  const zone = resolveShippingByPincode(pin);
   const name = document.getElementById("cust-name").value.trim();
   const phone = document.getElementById("cust-phone").value.trim();
   const address = document.getElementById("cust-address").value.trim();
-  const payMode = document.querySelector('input[name="paymode"]:checked').value;
+  const checkedPay = document.querySelector('input[name="paymode"]:checked');
+  const payMode = checkedPay ? checkedPay.value : "Online / UPI";
 
   if (!zone) {
     alert("कृपया डिलिव्हरी चार्ज तपासण्यासाठी ६-अंकी पिनकोड टाका.");
@@ -419,6 +458,24 @@ function placeWhatsAppOrder() {
   const codFee = payMode === "Cash on Delivery" ? 35 : 0;
   const grandTotal = subtotal + zone.charge + codFee;
 
+  if (typeof window.saveOrderToDashboard === "function") {
+    try {
+      await window.saveOrderToDashboard({
+        customerName: name,
+        phone,
+        pincode: pin,
+        address,
+        paymentMode: payMode,
+        deliveryCharge: Number(zone.charge) || 0,
+        codFee,
+        totalAmount: grandTotal,
+        items: cart.map(i => ({ name: i.title, qty: i.qty, price: i.price }))
+      });
+    } catch (err) {
+      console.error("Dashboard save skipped/failed:", err);
+    }
+  }
+
   const itemsText = cart.map((i, idx) => `${idx + 1}. ${i.title} (x${i.qty}) - ₹${i.price * i.qty}`).join("\n");
 
   const message = `🛍️ *NEW ORDER - colourcast_26*\n\n` +
@@ -430,7 +487,7 @@ function placeWhatsAppOrder() {
     `*Payment Mode:* ${payMode}\n\n` +
     `*Customer Details:*\nName: ${name}\nPhone: ${phone}\nAddress: ${address} - ${pin}`;
 
-  const whatsappNum = typeof SELLER_WHATSAPP !== "undefined" ? SELLER_WHATSAPP : "919332466302";
+  const whatsappNum = typeof SELLER_WHATSAPP !== "undefined" ? SELLER_WHATSAPP : "919322466302";
   const url = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank");
 }
