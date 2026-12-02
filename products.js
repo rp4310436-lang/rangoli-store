@@ -1,11 +1,5 @@
 // 1. तुमचा WhatsApp नंबर (91 सहित)
-const SELLER_WHATSAPP = "919332466302";
-
-// 2. लोकेशननुसार डिलिव्हरी चार्जेस (पिनकोड 443103 - मोताळा / बुलढाणा वरून पाठवल्यास)
-function calculateShippingByPincode(pincode) {
-  if (!/^\d{6}$/.test(pincode)) return null;
-
-  const prefix2 = parseInt(pincode.substring(0, 2), 10);
+const SELLER_WHATSAPP = "919322466302",
   const prefix3 = pincode.substring(0, 3);
 
   if (pincode === "443103") {
