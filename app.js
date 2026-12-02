@@ -10,7 +10,7 @@ function getSafeProducts() {
   return [];
 }
 
-// ६-अंकी पिनकोडवरून डिलिव्हरी झोन/चार्ज काढणारे सुरक्षित हेल्पर फंक्शन
+// ६-अंकी पिनकोडवरून डिलिव्हरी माहिती काढणारे सुरक्षित हेल्पर फंक्शन
 function resolveShippingByPincode(rawPin) {
   const cleanPin = String(rawPin || "").replace(/\D/g, "").slice(0, 6);
   if (!/^\d{6}$/.test(cleanPin)) {
@@ -116,7 +116,7 @@ function renderProducts() {
 
             <div class="mt-1.5 flex items-center justify-between gap-1">
               <span class="inline-block bg-gray-100 text-gray-600 text-[10px] font-semibold px-2 py-0.5 rounded-full">
-                📍 Delivery by Location
+                📍 Delivery on WhatsApp
               </span>
               ${imgs.length > 1 ? `<span class="text-[10px] font-semibold text-[#9F2089]">${imgs.length} photos</span>` : ""}
             </div>
@@ -215,7 +215,7 @@ function openModal(id) {
       <span class="text-sm text-gray-400 line-through">₹${mrp}</span>
       <span class="text-sm font-bold text-green-700">${discount}% OFF</span>
     </div>
-    <p class="text-xs text-gray-500 mt-0.5">+ Delivery charges calculated at checkout based on your pincode</p>
+    <p class="text-xs text-gray-500 mt-0.5">+ Final delivery charge confirmed on WhatsApp</p>
 
     <div class="mt-4 bg-gray-50 p-3 rounded-lg border border-gray-200">
       <h4 class="text-xs font-bold text-gray-800 uppercase mb-1.5">📦 What's Inside the Box:</h4>
@@ -412,17 +412,16 @@ function updateCartTotals() {
   if (zone) {
     zoneInfo.textContent = `✓ ${zone.label}`;
     zoneInfo.className = "text-xs mt-1.5 font-semibold text-green-700";
-    billShipping.textContent = `₹${zone.charge}`;
-    document.getElementById("bill-total").textContent = `₹${subtotal + zone.charge + codFee}`;
+    billShipping.textContent = "On WhatsApp";
+    document.getElementById("bill-total").textContent = `₹${subtotal + codFee} + Delivery (WhatsApp)`;
   } else {
-    zoneInfo.textContent = "Enter valid 6-digit pincode to calculate delivery charge.";
+    zoneInfo.textContent = "Enter valid 6-digit pincode.";
     zoneInfo.className = "text-xs mt-1.5 font-medium text-gray-600";
     billShipping.textContent = "Enter Pincode";
     document.getElementById("bill-total").textContent = `₹${subtotal + codFee} + Delivery`;
   }
 }
 
-// पिनकोड टाकल्यावर किंवा बदलल्यावर लगेच टोटल अपडेट करण्यासाठी listener
 document.addEventListener("input", (e) => {
   if (e.target && e.target.id === "checkout-pincode") {
     updateCartTotals();
@@ -446,7 +445,7 @@ async function placeWhatsAppOrder() {
   const payMode = checkedPay ? checkedPay.value : "Online / UPI";
 
   if (!zone) {
-    alert("कृपया डिलिव्हरी चार्ज तपासण्यासाठी ६-अंकी पिनकोड टाका.");
+    alert("कृपया ६-अंकी पिनकोड टाका.");
     return;
   }
   if (!name || !phone || !address) {
@@ -456,7 +455,7 @@ async function placeWhatsAppOrder() {
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const codFee = payMode === "Cash on Delivery" ? 35 : 0;
-  const grandTotal = subtotal + zone.charge + codFee;
+  const grandTotal = subtotal + codFee;
 
   if (typeof window.saveOrderToDashboard === "function") {
     try {
@@ -466,7 +465,8 @@ async function placeWhatsAppOrder() {
         pincode: pin,
         address,
         paymentMode: payMode,
-        deliveryCharge: Number(zone.charge) || 0,
+        deliveryCharge: 0,
+        deliveryNote: "Confirmed on WhatsApp",
         codFee,
         totalAmount: grandTotal,
         items: cart.map(i => ({ name: i.title, qty: i.qty, price: i.price }))
@@ -481,9 +481,9 @@ async function placeWhatsAppOrder() {
   const message = `🛍️ *NEW ORDER - colourcast_26*\n\n` +
     `*Items:*\n${itemsText}\n\n` +
     `*Item Total:* ₹${subtotal}\n` +
-    `*Delivery (${pin}):* ₹${zone.charge}\n` +
+    `*Delivery (${pin}):* Confirmed on WhatsApp\n` +
     (codFee ? `*COD Fee:* ₹${codFee}\n` : "") +
-    `*Grand Total:* ₹${grandTotal}\n` +
+    `*Items + COD Total:* ₹${grandTotal} + Delivery\n` +
     `*Payment Mode:* ${payMode}\n\n` +
     `*Customer Details:*\nName: ${name}\nPhone: ${phone}\nAddress: ${address} - ${pin}`;
 

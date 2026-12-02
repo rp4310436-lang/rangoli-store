@@ -1,32 +1,15 @@
 // 1. तुमचा WhatsApp नंबर (91 सहित)
 const SELLER_WHATSAPP = "919322466302";
 
-// 2. पिनकोडनुसार डिलिव्हरी चार्ज
+// 2. पिनकोड व्हॅलिडेशन — अंतिम डिलिव्हरी चार्ज WhatsApp वर कन्फर्म होईल
 function getDeliveryCharge(pincode) {
-  const cleanPin = String(pincode || "").trim();
-  const prefix2 = Number(cleanPin.substring(0, 2));
-  const prefix3 = cleanPin.substring(0, 3);
+  const cleanPin = String(pincode || "").replace(/\D/g, "").slice(0, 6);
+  if (!/^\d{6}$/.test(cleanPin)) return null;
 
-  if (cleanPin === "443103") {
-    return { charge: 35, label: "Motala Local Delivery (₹35)" };
-  }
-  if (prefix3 === "443" || prefix3 === "444") {
-    return { charge: 50, label: "Buldhana / Nearby Area Delivery (₹50)" };
-  }
-  if (prefix2 >= 40 && prefix2 <= 44) {
-    return { charge: 65, label: "Maharashtra State Delivery (₹65)" };
-  }
-  if (
-    (prefix2 >= 45 && prefix2 <= 49) ||
-    prefix2 === 50 ||
-    (prefix2 >= 36 && prefix2 <= 39)
-  ) {
-    return { charge: 85, label: "Neighbouring State Delivery (₹85)" };
-  }
-  if (prefix2 === 18 || prefix2 === 19 || prefix2 === 78 || prefix2 === 79) {
-    return { charge: 130, label: "North-East / J&K Delivery (₹130)" };
-  }
-  return { charge: 105, label: "Rest of India Delivery (₹105)" };
+  return {
+    charge: 0,
+    label: "Final delivery charge confirmed on WhatsApp"
+  };
 }
 
 // 3. colourcast_26 साठी प्रॉडक्ट्स (id 1 ते id 9)
