@@ -36,8 +36,8 @@ const PRODUCTS = [
     id: 2,
     title: "Cozy Cottage DIY Painting Kit",
     category: "DIY Painting Kits",
-    price: 149,
-    mrp: 210,
+    price: 89,
+    mrp: 100,
     rating: "4.7",
     reviews: 19,
     images: [
@@ -54,8 +54,8 @@ const PRODUCTS = [
     id: 3,
     title: "Cute Animals DIY Painting Kit",
     category: "DIY Painting Kits",
-    price: 149,
-    mrp: 210,
+    price: 179,
+    mrp: 250,
     rating: "4.8",
     reviews: 24,
     images: [
@@ -90,10 +90,10 @@ const PRODUCTS = [
   },
   {
     id: 5,
-    title: "Bal Krishna DIY Painting Kit",
+    title: "Bal Krishna DIY Painting Kit with magnet",
     category: "DIY Painting Kits",
-    price: 149,
-    mrp: 200,
+    price: 90,
+    mrp: 150,
     rating: "4.6",
     reviews: 52,
     images: [
@@ -103,9 +103,10 @@ const PRODUCTS = [
       "images/photo5-d.jpg"
     ],
     whatsInside: [
-      "1 Paintable Bal Krishna Figurine",
+      "1 Paintable Bal Krishna Figurine with magnet",
       "6 Paint Pots",
-      "1 Brush"
+      "1 Brush",
+      "1 magnet"
     ],
     customerReviews: []
   },
@@ -113,8 +114,8 @@ const PRODUCTS = [
     id: 6,
     title: "Personalized Alphabet DIY Painting Kit (Custom A-Z Available)",
     category: "DIY Painting Kits",
-    price: 50,
-    mrp: 100,
+    price: 39,
+    mrp: 80,
     rating: "4.8",
     reviews: 1,
     images: [
@@ -171,8 +172,8 @@ const PRODUCTS = [
     id: 9,
     title: "Cute Animals 3-Figurine DIY Painting Kit (Turtle, Panda & Monkey)",
     category: "DIY Painting Kits",
-    price: 80,
-    mrp: 150,
+    price: 89,
+    mrp: 100,
     rating: "4.8",
     reviews: 1,
     images: [
@@ -182,6 +183,59 @@ const PRODUCTS = [
       "3 Paintable Figurines (Turtle, Panda & Monkey)",
       "3 Paint Pots (White, Yellow, Red)",
       "1 Painting Brush"
+    ],
+    customerReviews: []
+  },
+  {
+    id: 10,
+    title: "Cute Animals DIY Painting Kit (3 Figures + Paints & Brush)",
+    category: "DIY Painting Kits",
+    price: 89,
+    mrp: 100,
+    rating: "4.8",
+    reviews: 1,
+    images: [
+      "images/photo10.jpg"
+    ],
+    whatsInside: [
+      "3 Paintable Animal Figures (Lion, Teddy Bear & Hippo)",
+      "3 Paint Pots (White, Yellow & Red)",
+      "1 Painting Brush"
+    ],
+    customerReviews: []
+  },
+  {
+    id: 11,
+    title: "Cozy House & Tree Car DIY Painting Kit (4 Figures + Paints & Brush)",
+    category: "DIY Painting Kits",
+    price: 100,
+    mrp: 150,
+    rating: "4.8",
+    reviews: 1,
+    images: [
+      "images/photo11.jpg"
+    ],
+    whatsInside: [
+      "4 Paintable Figures (Cottage, Car with Tree & 2 Pine Trees)",
+      "3 Paint Pots (Green, Blue & Black)",
+      "1 Painting Brush"
+    ],
+    customerReviews: []
+  },
+  {
+    id: 12,
+    title: "New Art & Craft Kit",
+    category: "DIY Painting Kits",
+    price: 139,
+    mrp: 190,
+    rating: "4.8",
+    reviews: 1,
+    images: [
+      "images/photo12.jpg"
+    ],
+    whatsInside: [
+      "6 paintable figures",
+      "Paints & Brush"
     ],
     customerReviews: []
   }
